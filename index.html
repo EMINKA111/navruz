@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Навруз — Праздник Весны</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to top, #a8e063, #56ab2f);
+    color: white;
+    text-align: center;
+}
+
+/* Заголовок */
+header {
+    padding: 50px;
+}
+
+h1 {
+    font-size: 60px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+section {
+    background: rgba(0,0,0,0.3);
+    margin: 20px;
+    padding: 20px;
+    border-radius: 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* Анимация */
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* Цветы */
+.flower {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from {transform: translateY(-50px);}
+    to {transform: translateY(100vh);}
+}
+
+ul {
+    text-align: left;
+    max-width: 600px;
+    margin: auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌸 С Наврузом! 🌸</h1>
+    <p>Праздник весны, обновления и добра</p>
+</header>
+
+<section>
+    <h2>✨ Поздравления</h2>
+    <p>Пусть Навруз принесёт в твой дом счастье, тепло и достаток!</p>
+    <p>Желаем здоровья, мира и благополучия тебе и твоей семье!</p>
+    <p>Пусть каждый день будет наполнен радостью и светом 🌿</p>
+</section>
+
+<section>
+    <h2>🍲 Рецепт сумаляка</h2>
+
+    <h3>Ингредиенты:</h3>
+    <ul>
+        <li>Пшеница — 1 кг</li>
+        <li>Мука — 1 кг</li>
+        <li>Растительное масло — 200 мл</li>
+        <li>Вода</li>
+        <li>Камешки (чистые 😄)</li>
+    </ul>
+
+    <h3>Приготовление:</h3>
+    <ul>
+        <li>Замочить пшеницу на 2–3 дня до прорастания</li>
+        <li>Измельчить и выжать сок</li>
+        <li>Добавить муку и воду</li>
+        <li>Варить 10–12 часов, постоянно помешивая</li>
+        <li>Добавить масло и камешки</li>
+        <li>Готовить до густой массы</li>
+    </ul>
+
+    <p>🍀 Готовят сумаляк обычно всей семьёй — это символ единства!</p>
+</section>
+
+<section>
+    <h2>🌿 Традиции Навруза</h2>
+    <ul>
+        <li>Уборка дома перед праздником</li>
+        <li>Посещение родных и друзей</li>
+        <li>Приготовление национальных блюд</li>
+        <li>Ношение красивой одежды</li>
+        <li>Праздничные гуляния</li>
+    </ul>
+</section>
+
+<!-- Музыка -->
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+
+    flower.style.left = Math.random() * window.innerWidth + "px";
+    flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => {
+        flower.remove();
+    }, 8000);
+}
+
+setInterval(createFlower, 200);
+</script>
+
+</body>
+</html>
